@@ -1,0 +1,324 @@
+// Контейнеры
+.core-container {
+    width: $width-mobile;
+    margin: 0 auto;
+    padding: 0 19px;
+
+    @media screen and (min-width: 576px) {
+        width: $width-tablet;
+    }
+
+    @media screen and (min-width: 768px) {
+        width: $width-tablet-medium;
+    }
+
+    @media screen and (min-width: 992px) {
+        width: $width-tablet-large;
+    }
+
+    @media screen and (min-width: 1200px) {
+        width: $width-laptop;
+    }
+
+    @media screen and (min-width: 1400px) {
+        width: $width-laptop-medium;
+    }
+
+    @media screen and (min-width: 1600px) {
+        width: $width-laptop-large;
+    }
+}
+
+//Только space-between
+.core-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+// Заголовки
+.title {
+    font-family: sans-serif;
+    line-height: 1.4;
+    font-size: 22px;
+    color: $text-color;
+}
+
+.label {
+    @include regularText;
+}
+
+.link {
+    text-decoration: none;
+    color: inherit;
+
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+
+    &-hidden {
+        display: none;
+    }
+
+    &-vertical {
+        flex-direction: row;
+    }
+
+    &__row {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 12px 0;
+        position: relative;
+        display: flex;
+        gap: 10px;
+
+        &:last-child {
+            margin: 16px 0 12px 0;
+        }
+
+        &-hidden {
+            display: none;
+        }
+    }
+
+    &__column {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+
+        &:first-child {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        &:last-child {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 0;
+        }
+    }
+
+    &__input {
+        width: 100%;
+        margin: 20px 0 0 0;
+        border-radius: .6rem;
+        border: 1px solid $grey-text-color;
+        padding: 6px;
+        font-family: sans-serif;
+        line-height: 1.4;
+        font-size: 12px;
+        color: $text-color;
+        height: 30px;
+
+        &[type="file"] {
+            margin-top: 0;
+        }
+    }
+
+    &__select {
+        width: 100%;
+        margin: 20px 0 0 0;
+        border-radius: .6rem;
+        border: 1px solid $grey-text-color;
+        padding: 6px;
+        font-family: sans-serif;
+        line-height: 1.4;
+        font-size: 12px;
+        color: $text-color;
+    }
+
+    &__label {
+        font-family: sans-serif;
+        line-height: 1.4;
+        font-size: 12px;
+        color: $grey-text-color;
+
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    &__message {
+        font-family: sans-serif;
+        line-height: 1.4;
+        font-size: 12px;
+        color: $grey-text-color;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        .error-item {
+            color: #ff2f2f;
+        }
+    }
+
+    &__button {
+        font-family: sans-serif;
+        line-height: 1.4;
+        font-size: 14px;
+        color: #FFF;
+        background-color: #3a9c3e;
+        width: 100%;
+        height: 44px;
+        border: none;
+        border-radius: 0.8rem;
+    }
+}
+
+.action-button {
+    display: block;
+    font-family: sans-serif;
+    line-height: 1.4;
+    font-size: inherit;
+    color: #fff;
+    background-color: #3a9c3e;
+    border: none;
+    border-radius: 0.6rem;
+    padding: 10px 14px;
+    cursor: pointer;
+    max-height: 44px;
+    font-size: 12px;
+    max-height: 36px;
+
+    @include buttonAction;
+
+    &:disabled {
+        background-color: $disabled-color;
+        color: #fff;
+        pointer-events: none;
+    }
+
+    &:hover {
+        background-color: #2f8a32;
+    }
+
+    &:active {
+        background-color: #286d2b;
+    }
+
+    &-no-border {
+        border-radius: 0;
+        width: 100%;
+        padding: 18px;
+    }
+}
+
+// .icon-button {
+//     min-width: 24px;
+//     min-height: 24px;
+
+//     &:before {
+//         content: "";
+//         background-position: center;
+//         background-repeat: no-repeat;
+//         background-size: contain;
+//         width: 24px;
+//         height: 24px;
+//         display: inline-block;
+//     }
+
+//     &-interactive {
+//         cursor: pointer;
+//     }
+
+//     &-lamp {
+//         &:before {
+//             background-image: url("/Public/Img/Icons/bxs-bulb_active.svg");
+//         }
+
+//         &-activate {
+//             &:before {
+//                 background-image: url("/Public/Img/Icons/bxs-bulb.svg");
+//             }
+//         }
+//     }
+// }
+
+%form {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    &__row {
+        width: 100%;
+        position: relative;
+        display: flex;
+    }
+
+    &__column {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 0;
+        position: relative;
+
+    }
+
+    &__button {
+        color: $lightColor;
+        background-color: $accentBackground;
+        cursor: pointer;
+        @include regularText;
+        @include buttonDisabled;
+        @include buttonHover;
+    }
+
+    &__input {
+        color: $darkText;
+        background-color: $lightColor;
+        width: 100%;
+        padding: 6px;
+        @include regularText;
+        @include inputBorder;
+        @include inputMargin;
+        @include inputError;
+    }
+
+    &__label {
+        color: $textColor;
+        position: absolute;
+        top: 0;
+        left: 0;
+        @include regularText;
+    }
+
+    &__message {
+        @include regularText;
+        color: $textColor;
+    }
+
+    // .form__message {
+    //     display: flex;
+    //     flex-direction: column;
+
+    //     &.error-message {
+    //         color: red;
+    //     }
+    // }
+}
+
+// .input-error {
+//     border: red 2px solid !important;
+// }
+
+// .footer {
+//     margin-top: 30px;
+//     padding: 20px 0;
+//     background-color: #eef9ef;
+// }
+
+// .footer a {
+//     font-size: 14px;
+//     color: #365837;
+//     font-weight: bold;
+//     text-decoration: none;
+//     transition: 0.25s;
+// }
+
+// .footer a:hover {
+//     color: #3a9c3e;
+// }

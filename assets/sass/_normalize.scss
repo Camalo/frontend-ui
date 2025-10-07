@@ -1,0 +1,74 @@
+// 
+// _normalize.scss 
+// v1.0 
+// 2024.07
+//
+
+/* NORMALIZE */
+
+
+* {
+    box-sizing: border-box;
+    vertical-align: baseline;
+    // установка цвета подсветки ссылки или любого кликабельного JavaScript элемента при касании.
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+
+    &::after,
+    &::before {
+        box-sizing: border-box;
+        vertical-align: baseline;
+    }
+}
+
+// Внутренние отступы списка  
+ul,
+ol {
+    padding-left: 0;
+    list-style: none;
+}
+
+// Внешние отступы  
+body,
+blockquote,
+figure {
+    margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+dl {
+    margin-block: 0;
+}
+
+dd {
+    margin-left: 0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+input,
+textarea,
+select,
+button {
+    font: inherit;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex-grow: 1;
+}

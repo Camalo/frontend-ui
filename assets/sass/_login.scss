@@ -1,0 +1,97 @@
+.login {
+
+    &__wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 20vh;
+    }
+
+    .title {
+        margin: 30px 0 16px 0;
+    }
+
+    .form {
+        max-width: 500px;
+
+
+    }
+
+}
+
+.button__password-icon {
+    background-color: #FFF;
+    border: none;
+
+
+    background: url("../Img/Icons/bxs-show.svg") no-repeat 50% 50%;
+    background-size: 100%;
+
+    width: 20px;
+    height: 20px;
+    display: block;
+    z-index: 20;
+    position: absolute;
+    top: 25px;
+    right: 8px;
+    opacity: 0.6;
+
+    &-hide {
+        background-image: url("../Img/Icons/bxs-hide.svg");
+    }
+}
+
+.login-form {
+    @extend %form;
+    max-width: 500px;
+    gap: 8px;
+
+
+
+    &__row {
+        @extend %form__row;
+        gap: 8px;
+    }
+
+    &__column {
+        @extend %form__column;
+    }
+
+    &__button {
+        @extend %form__button;
+        @include buttonAction;
+        padding: 9px 16px;
+
+        width: 100%;
+
+        &:disabled {
+            pointer-events: none;
+            background-color: $textColor;
+
+            &:hover {
+                background-color: $darkerBackground;
+            }
+        }
+    }
+
+    &__input {
+        @extend %form__input;
+        height: 32px;
+        width: 100%;
+    }
+
+    &__select {
+        @extend %form__input;
+        height: $selectHeight;
+        @include inputMargin;
+    }
+
+    &__label {
+        @extend %form__label;
+    }
+
+    &__message {
+        @extend %form__message;
+        color: #ff2f2f;
+    }
+}

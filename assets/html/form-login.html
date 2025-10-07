@@ -1,0 +1,17 @@
+<form action="/login/process" method="post" class="login-form js-login-form">
+    <div class="login-form__row">
+        <input type="text" class="login-form__input" name="login" id="login">
+        <label class="login-form__label" for="login">Логин</label>
+    </div>
+    <div class="login-form__row">
+        <input type="password" class="login-form__input" name="password" id="password" data-type="password">
+        <button type="button" class="toggle-password js-toggle-password"></button>
+        <label class="login-form__label" for="password">Пароль</label>
+    </div>
+    <div class="login-form__row" style="height: 18px">
+        <div class="form__message login-form__message"></div>
+    </div>
+    <div class="login-form__row">
+        <button class="login-form__button" type="submit" value="">Войти</button>
+    </div>
+</form>

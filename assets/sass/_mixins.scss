@@ -1,0 +1,80 @@
+@mixin regularText {
+    font-family: sans-serif;
+    line-height: 1.5;
+    font-size: 12px;
+}
+
+// Form
+@mixin formFirstColumn {
+    &:first-child {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+}
+
+@mixin formLastColumn {
+    &:last-child {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 0;
+    }
+}
+
+// button
+@mixin buttonHover {
+    &:hover {
+        border: none;
+        background: $hoverBackground;
+    }
+}
+
+@mixin buttonDisabled {
+
+    &-disabled {
+        background-color: $darkerBackground;
+        pointer-events: none;
+    }
+}
+
+@mixin buttonAction {
+    margin: 0;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 16px;
+   
+}
+
+@mixin buttonInline {
+    margin: 20px 0 0 5px;
+    font-size: 12px;
+    height: 32px;
+    padding: 3px 10px;
+
+}
+
+// Input
+@mixin inputMargin {
+    margin: 20px 0 0 0;
+}
+
+@mixin inputBorder {
+    border-radius: 4px;
+    border: 1px solid $textColor;
+}
+
+@mixin inputError {
+    &-error {
+        border-color: $errorColor;
+    }
+}
+
+@mixin inputOutline {
+
+    &:focus,
+    &:focus-visible,
+    &:focus-within {
+        outline: 0;
+        box-shadow: 0 0 0 .2rem rgb(58, 156, 62, .25);
+    }
+}

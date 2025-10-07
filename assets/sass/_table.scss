@@ -1,0 +1,479 @@
+.cars-table,
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    &__row {
+        background-color: #f6f6f6;
+        transition: 0.25s;
+
+        &:nth-child(2n) {
+            background-color: #e7e7e7;
+        }
+
+        &-accent-color {
+            // background-color: rgba(154, 204, 156, .5) !important;
+            background-color: #e2f6e2 !important;
+        }
+
+        &:hover {
+            background-color: rgba(58, 156, 62, 0.20);
+        }
+    }
+
+    tfoot {
+        background-color: rgba(58, 156, 62, 1);
+        height: 5px;
+        border: 1px solid;
+    }
+
+    &__column-header {
+        padding: 8px;
+        vertical-align: middle;
+        line-height: 1.3;
+        font-size: 12px;
+        color: #454545;
+        text-align: center;
+        border: 1px solid #454545;
+        border-radius: 0.2rem;
+        background-color: rgba(58, 156, 62, 0.35);
+    }
+
+    &__cell {
+        vertical-align: top;
+
+        padding: 8px;
+        font-family: sans-serif;
+        line-height: 1.4;
+        font-size: 12px;
+        color: $text-color;
+        text-align: left;
+        border: 1px solid $grey-text-color;
+        font-weight: 400;
+        border-radius: 0.2rem;
+
+        &-no-padding {
+            padding: 0;
+
+            button:not(.edit-btn):not(.confirm-btn):not(.cancel-btn) {
+                min-width: 150px;
+            }
+        }
+
+        &.td-guid-edit {
+            position: relative;
+
+            .btn-edit-guid {
+                width: 100%;
+                height: 100%;
+                max-height: 100%;
+                position: absolute;
+                right: 0;
+                top: 0;
+                padding: 0;
+                background-color: transparent;
+                background: url('../Img/Icons/bxs-edit-alt-hover.svg') no-repeat calc(100% - 3px) 3px;
+                background-size: 24px 24px;
+                opacity: 0.6;
+                transition: 0.25s;
+
+                &:hover {
+                    background-color: transparent;
+                    opacity: 1;
+                    background-size: 28px 28px;
+                }
+            }
+
+
+        }
+
+
+        &.td-user-edit {
+
+            .icon-button {
+                margin: 0 auto;
+            }
+        }
+
+
+    }
+
+    &__select {
+        height: 100%;
+        width: 100%;
+        background: none;
+        padding: 8px 0;
+        border-radius: 0;
+        -moz-appearance: textfield;
+        transition: 0.2s;
+        outline: none;
+        border: 0;
+        cursor: pointer;
+    }
+
+    &__cell-input {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: none;
+        padding: 8px;
+        border-radius: 0;
+        -moz-appearance: textfield;
+        transition: 0.2s;
+        outline: none;
+
+        &:hover+.edit-btn,
+        &:hover+.edit-btn {
+            background-image: url("/Public/Img/Icons/bxs-edit-alt-hover.svg");
+        }
+
+        &.input-focused {
+            background-color: #FFF;
+        }
+
+        .input-error {
+            border: 1px solid red;
+        }
+    }
+
+    &__cell-editable {
+
+        position: relative;
+
+        .cars-table__cell-input {
+            width: 100%;
+        }
+
+        .input-error {
+            border: 1px solid red;
+        }
+
+        .edit-btn {
+            padding: 8px;
+            position: absolute;
+            background: url("/Public/Img/Icons/bxs-edit-alt.svg") no-repeat 100% 0;
+            background-size: 24px 24px;
+            right: 4px;
+            top: 4px;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            border: 0;
+            opacity: 0.5;
+            transition: 0.25s;
+
+            &:hover,
+            &:hover {
+                background-image: url("/Public/Img/Icons/bxs-edit-alt-hover.svg");
+                opacity: 1;
+                background-size: 28px 28px;
+            }
+        }
+
+        .confirm-btn,
+        .cancel-btn {
+            padding: 8px;
+            background-size: contain;
+            cursor: pointer;
+            width: calc(50% - 2px);
+            border: 0;
+            transition: 0.25s;
+
+            &:hover {
+                transform: scale(1.1)
+            }
+        }
+
+        .confirm-btn {
+            background: url("/Public/Img/Icons/bx-check.svg") no-repeat 50% 50%;
+            background-color: #97c999;
+        }
+
+        .cancel-btn {
+            background: url("/Public/Img/Icons/bx-x.svg") no-repeat 50% 50%;
+            background-color: #ff9a9a;
+        }
+
+        .btn-hidden {
+            display: none;
+        }
+
+        .edit-action {
+            display: flex;
+            flex-direction: column;
+
+            &__buttons {
+                display: flex;
+                gap: 4px;
+                margin: 4px;
+            }
+        }
+    }
+}
+
+
+
+
+
+
+.users-table {
+    .action-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        max-height: unset;
+        min-height: 36px;
+        padding: 5px 12px 5px 10px;
+        line-height: 1.3;
+    }
+
+    .icon-edit {
+        float: right;
+        width: 24px;
+        height: 24px;
+        background: url(../Img/Icons/bxs-edit-alt-hover.svg) no-repeat calc(100% - 3px) 3px;
+        background-size: contain;
+        transform: translate(4px, -4px);
+        transition: 0.25s;
+        opacity: 0.6;
+    }
+
+    &__cell.td-guid-edit .btn-edit-guid {
+        background: none;
+    }
+
+    &__cell.td-guid-edit:hover .icon-edit {
+        transform: scale(1.1) translate(4px, -4px);
+        opacity: 1;
+    }
+
+    .top__buttons.buttons-wrap {
+        justify-content: space-between;
+    }
+
+    .top__buttons-sesions,
+    .top__buttons-user {
+        display: flex;
+        gap: 12px 8px;
+    }
+}
+
+.td-visibility {
+    vertical-align: middle;
+}
+
+.text-right {
+    text-align: right;
+}
+
+// Индикатор активности пользователя
+.icon-button-lamp {
+    width: 20px;
+    height: 20px;
+    background: url('../Img/Icons/bxs-bulb_active.svg') no-repeat 0 0;
+    background-size: contain;
+
+    &-activate {
+        width: 20px;
+        height: 20px;
+        background: url("../Img/Icons/bxs-bulb.svg") no-repeat 0 0;
+        background-size: contain;
+    }
+}
+
+
+
+// DATATABLE только в log/
+
+#dataTable_wrapper {
+    padding: 0 0 60px 0;
+
+    #dataTable_wrapper {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+    }
+
+    .dt-layout-row {
+        @include regularText;
+    }
+
+    div.dt-container {
+        div.dt-layout-row {
+            align-items: end;
+        }
+
+        .dt-search #dt-search-0 {
+            @include regularText;
+            @include inputBorder;
+            border-radius: 4px;
+            @include inputOutline;
+
+        }
+
+        #dt-length-0 {
+            border-radius: 4px;
+        }
+
+        .dt-paging .dt-paging-button {
+            font-size: 14px;
+
+            &.current {
+                background: $textColor;
+                border-color: $textColor;
+                color: $lightColor !important;
+            }
+
+            &:hover {
+                background: $darkerBackground;
+                border-color: $darkerBackground;
+                color: $lightColor !important;
+            }
+
+            &:active {
+                box-shadow: none;
+            }
+        }
+
+    }
+
+    thead tr th {
+        padding: 10px 30px 10px 8px;
+    }
+
+    tbody tr {
+        td {
+            padding: 10px 8px 10px 8px;
+            vertical-align: top;
+
+        }
+    }
+
+    div.dt-buttons>.dt-button {
+        @include regularText;
+        @include buttonAction;
+        color: $lightColor;
+        background: $accentBackground;
+        @include buttonDisabled;
+        @include buttonHover;
+
+        &:focus,
+        &:focus-visible,
+        &:focus-within {
+            outline: none;
+        }
+
+        &.processing::after {
+
+            background-color: transparent;
+            border: 2px solid $darkText;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: 0.75s linear infinite spinner-loading;
+        }
+    }
+}
+
+.filter-checkbox {
+    opacity: 0;
+    position: relative;
+
+    &+label {
+        position: relative;
+
+        &:before {
+            content: "";
+            padding: 0;
+            height: 14px;
+            width: 14px;
+            background-size: 18px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            border: 1px solid $textColor;
+            border-radius: 4px;
+            background-color: $lightColor;
+        }
+    }
+
+    &:checked {
+        &+label {
+            position: relative;
+
+            &:before {
+                background-image: url('../Img/Icons/bx-check-white.svg');
+                background-color: $accentBackground;
+                background-position: center;
+                border: 0;
+                display: inline-block;
+
+                height: 14px;
+                width: 14px;
+                background-size: 18px;
+            }
+        }
+    }
+}
+
+
+.dataTable {
+    font-family: sans-serif;
+    font-size: 12px;
+
+    td,
+    th {
+        font-family: sans-serif;
+
+        .dt-empty {
+            text-align: left;
+        }
+
+        textarea {
+            border: none;
+            resize: vertical;
+            padding: 4px;
+            border-radius: 4px;
+            width: 100%;
+            background: transparent;
+
+            &:focus {
+                background-color: #fff;
+                outline: 0;
+                // box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .25);
+                box-shadow: 0 0 0 .2rem rgb(58, 156, 62, .25);
+            }
+
+            &.error {
+
+                box-shadow: 0 0 0 .2rem rgb(221, 68, 25, .25);
+            }
+        }
+    }
+}
+
+.spinner {
+    background-color: transparent;
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    vertical-align: -0.125em;
+    border: .25rem solid $accentBackground;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: 0.75s linear infinite spinner-loading;
+
+    &-hidden {
+        display: none;
+    }
+}
+
+@keyframes spinner-loading {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

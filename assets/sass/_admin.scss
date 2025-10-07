@@ -1,0 +1,331 @@
+.user-editor {
+    .title {
+        margin: 30px 0 16px 0;
+    }
+
+    &__buttons {
+        padding: 20px 0;
+    }
+}
+
+.user-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    &__row {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__item {
+        font-family: sans-serif;
+        line-height: 1.4;
+        font-size: 11px;
+        min-width: 11%;
+
+        &-hidden {
+            display: none;
+        }
+
+        .action-button {
+            margin-right: 10px;
+
+            &:last-child {
+                margin-right: 0;
+            }
+        }
+    }
+
+
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 4px;
+
+        img {
+            width: 24px;
+            height: 24px;
+        }
+
+        &>div {
+            line-height: 1.3;
+        }
+
+        &-hidden {
+            display: none;
+        }
+    }
+
+}
+
+.check-list {
+
+    &__item {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        img {
+            opacity: 0;
+            margin: 0 0 3px 0;
+        }
+
+        &-checked {
+
+            img {
+                opacity: 1;
+            }
+
+        }
+    }
+
+
+
+    &__text {
+        font-family: sans-serif;
+        line-height: 1.4;
+        font-size: 12px;
+        color: #666;
+    }
+}
+
+.log {
+
+    &__table {
+        margin: 40px 0 60px 0;
+        font-family: monospace;
+
+        .title {
+            margin: 60px 0 20px 0;
+        }
+    }
+
+    &__row {
+        padding: 3px 15px;
+        background-color: #d8d8d8;
+        word-break: break-word;
+        border-collapse: collapse;
+        display: flex;
+        width: 100%;
+
+        &-json {
+            background-color: #fff;
+            border-bottom: #1f272d 1px solid;
+        }
+
+        &-info {
+            background-color: #c0e3fd;
+            border-bottom: #297de7 1px solid;
+            border-top: #297de7 1px solid;
+
+        }
+
+        &-warning {
+            background-color: #f6eb92;
+            border-bottom: #ebc424 1px solid;
+            border-top: #ebc424 1px solid;
+        }
+
+        &-error {
+            background-color: #f9ceaf;
+            border-bottom: #dd4419 1px solid;
+            border-top: #dd4419 1px solid;
+        }
+
+        &-success {
+            background-color: #e2f6e3;
+            border-bottom: #2f8a32 1px solid;
+            border-top: #2f8a32 1px solid;
+        }
+    }
+
+
+    &__column {
+        margin: 0 10px;
+
+        &-dt {
+            color: #2153ac;
+        }
+
+        &-level {
+            color: #4a6370;
+        }
+
+        &-text {
+            color: #1f272d;
+        }
+    }
+}
+
+// .log-filter {
+
+//     margin: 30px 0 0 0;
+//     width: 60%;
+
+//     @media screen and (max-width: 991px) {
+//         width: 80%;
+//     }
+
+//     @media screen and (max-width: 575px) {
+//         width: 100%;
+//     }
+
+//     .form {
+//         display: flex;
+//         flex-direction: row;
+//     }
+
+//     &__button {
+//         margin: 4px 0 0 10px;
+//         max-height: 30px;
+//         padding: 5px 14px;
+//     }
+// }
+.log-filter {
+    margin: 30px 0 0 0;
+    display: flex;
+    align-items: baseline;
+    width: 60%;
+    gap: 8px;
+
+    @media screen and (max-width: 991px) {
+        width: 80%;
+    }
+
+    @media screen and (max-width: 575px) {
+        width: 100%;
+    }
+
+    &-button {
+        margin: 20px 0 0 0;
+    }
+}
+
+
+
+.admin-form {
+    @extend %form;
+    gap: 8px;
+
+    &__row {
+        @extend %form__row;
+        gap: 8px;
+
+        &-space-between {
+            display: flex;
+            justify-content: space-between;
+        }
+    }
+
+    &__column {
+        @extend %form__column;
+    }
+
+    &__button {
+        @extend %form__button;
+        @include buttonAction;
+        padding: 7px 16px;
+        max-height: 32px;
+        height: 32px;
+
+        &:disabled {
+            pointer-events: none;
+            background-color: $textColor;
+
+            &:hover {
+                background-color: $darkerBackground;
+            }
+        }
+    }
+
+    &__input {
+        @extend %form__input;
+        height: 32px;
+        width: 100%;
+    }
+
+    &__select {
+        @extend %form__input;
+        height: $selectHeight;
+        @include inputMargin;
+    }
+
+    &__label {
+        @extend %form__label;
+    }
+
+    &__message {
+        @extend %form__message;
+    }
+}
+
+.inline__button {
+    @include buttonInline;
+}
+
+.toggle-password {
+    background-color: #FFF;
+    border: none;
+
+    background: url("../Img/Icons/bxs-hide.svg") center no-repeat;
+
+    background-size: 100%;
+
+    width: 20px;
+    height: 20px;
+    display: block;
+    z-index: 20;
+    position: absolute;
+    top: 25px;
+    right: 8px;
+    opacity: 0.6;
+
+    &._show {
+        background-image: url(../Img/Icons/bxs-show.svg);
+    }
+
+    &-hide {
+        background-image: url(../Img/Icons/bxs-hide.svg);
+    }
+}
+
+.select2.select2-container.select2-container--filter {
+    min-width: 100%;
+}
+
+.select2-container .select2-dropdown .select2-results__options {
+    max-height: 300px;
+    overflow-y: scroll;
+}
+
+#add-user-button {
+    font-size: 14px;
+}
+
+.select2-container--filter ul:not(.select2-results__options[aria-multiselectable="true"]) .select2-results__option {
+    padding-left: 10px;
+    line-height: 1.6;
+}
+
+.select2-container--filter ul:not(.select2-results__options[aria-multiselectable="true"]) .select2-results__option:before {
+    display: none !important;
+}
+
+// .edit-guids-form {
+//     margin-bottom: 30px;
+// }
+
+// .select2-container--filter ul:not(.select2-results__options[aria-multiselectable="true"]) .select2-results__option {
+//     padding-left: 10px;
+//     line-height: 1.6;
+// }
+
+// .select2-container--filter ul:not(.select2-results__options[aria-multiselectable="true"]) .select2-results__option:before {
+//     display: none !important;
+// }

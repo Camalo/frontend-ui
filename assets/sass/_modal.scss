@@ -1,0 +1,193 @@
+.base-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: rgba(70, 70, 70, .3);
+
+
+    opacity: 0;
+    transition: opacity .3 cubic-bezier();
+
+    &-show {
+        opacity: 1;
+        display: block;
+        z-index: 50;
+    }
+
+
+
+    &-center .base-modal__dialog {
+        position: fixed;
+        left: 50%;
+        top: 0;
+        transform: translate(-50%, -70%);
+        transition: 0.25s;
+    }
+
+    &-center.base-modal-show .base-modal__dialog {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -70%);
+    }
+
+    &__dialog {
+        position: relative;
+        display: block;
+        max-width: 500px;
+        width: 500px;
+        margin: 30px auto;
+        z-index: 10;
+        background: #FFF;
+        border-radius: 0.8rem;
+        padding: 40px 30px;
+        
+
+        filter: drop-shadow(0 0 120px rgba(50, 50, 50, .4));
+    }
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        align-content: center;
+        margin: 0 0 20px 0;
+    }
+
+    &_title {
+        display: flex;
+        flex-grow: 1;
+
+    }
+
+    &__close-button {
+        position: relative;
+        flex-grow: 0;
+        padding: 0;
+        width: 26px;
+        height: 26px;
+
+        background-color: #fff;
+        border: none;
+
+        cursor: pointer;
+        opacity: .6;
+
+        &:hover {
+            opacity: .8;
+        }
+
+        &::before,
+        &::after {
+            position: absolute;
+            left: 15px;
+            content: " ";
+            height: 100%;
+            width: 2px;
+            background-color: #000;
+            top: 0px;
+        }
+
+        &::before {
+            transform: rotate(45deg);
+        }
+
+        &::after {
+            transform: rotate(-45deg);
+        }
+    }
+}
+
+/* модалка сохранения данных success/failed */
+.base-modal.save-data-modal .base-modal__close-button {
+    display: none;
+}
+
+.base-modal._success .base-modal__header,
+.base-modal._failed .base-modal__header {
+    display: none;
+}
+
+.base-modal._success .loader,
+.base-modal._failed .loader {
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    transform: scale(0);
+    transition: 0.25s;
+}
+
+.base-modal .save-access,
+.base-modal .save-failed {
+    display: flex;
+    flex-direction: column;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    transform: scale(0);
+    transition: 0.25s;
+}
+
+.base-modal._success .save-access,
+.base-modal._failed .save-failed {
+    width: auto;
+    height: auto;
+    overflow: visible;
+    transform: scale(1);
+    transition: 0.5s;
+}
+
+.save-access .check-text,
+.save-failed .check-text {
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.save-access .filter-form__button,
+.save-failed .filter-form__button {
+    width: 100px;
+    margin-top: 30px;
+    align-self: center;
+}
+
+.base-modal .filter-form__button {
+    transform: scale(0);
+    transition: 0.25s;
+    transition-delay: 0.5s;
+}
+
+.base-modal._success .filter-form__button,
+.base-modal._failed .filter-form__button {
+    transform: scale(1);
+}
+
+.check-access {
+    background: #3a9c3e;
+    width: 50px;
+    height: 50px;
+    padding: 12px;
+    border-radius: 50%;
+    display: flex;
+    align-self: center;
+}
+
+.check-failed {
+    background: #dd4419;
+    width: 50px;
+    height: 50px;
+    padding: 12px;
+    border-radius: 50%;
+    display: flex;
+    align-self: center;
+    text-align: center;
+}
+
+
+/* /модалка сохранения данных success/failed */

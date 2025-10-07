@@ -1,0 +1,238 @@
+$selectHeight: 36px;
+
+.filter {
+    margin: 60px auto;
+}
+
+
+.filter-form {
+    @extend %form;
+    margin-bottom: 20px;
+
+    &-vertical {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    &__row {
+        @extend %form__row;
+        gap: 8px;
+    }
+
+    &__column {
+        @extend %form__column;
+    }
+
+    &__button {
+        @extend %form__button;
+        @include buttonAction;
+
+        &-grey {
+            background-color: $textColor;
+
+            &:hover {
+                background-color: $darkerBackground;
+            }
+        }
+
+        &:disabled {
+            pointer-events: none;
+            background-color: $textColor;
+
+            &:hover {
+                background-color: $darkerBackground;
+            }
+        }
+    }
+
+    &__input {
+        @extend %form__input;
+        height: $selectHeight;
+        cursor: pointer;
+    }
+
+    &__select {
+        @extend %form__input;
+        height: $selectHeight;
+        @include inputMargin;
+    }
+
+    &__label {
+        @extend %form__label;
+    }
+
+    &__message {
+        @extend %form__message;
+    }
+}
+
+// Стили для select2
+
+.select2-container--filter {
+    // @include inputMargin;
+
+    .select2-selection {
+        @extend .filter-form__input;
+
+        // @include inputBorder;
+        &--single {
+            @include regularText;
+            display: flex;
+            align-items: center;
+            //
+            border: 1px solid $textColor !important;
+            min-height: $selectHeight;
+            height: $selectHeight;
+
+
+            .select2-selection__rendered {
+                @include regularText;
+                width: inherit;
+                padding: 0;
+                font-size: 14px;
+                color: $darkText;
+                padding: 0;
+                margin: 0;
+                height: 100%;
+            }
+        }
+
+        &--multiple {
+            @include regularText;
+            border: 1px solid $textColor !important;
+            min-height: $selectHeight;
+            max-height: 80px;
+            height: auto;
+            overflow: auto;
+
+            .select2-selection__rendered {
+                @include regularText;
+                padding: 0;
+                margin: 0;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            .select2-selection__choice {
+                @include regularText;
+                line-height: 1.2;
+                color: #fff;
+                background-color: $accentBackground;
+                border-radius: 4px;
+                padding: 3px 6px;
+                word-break: break-word;
+                white-space: normal;
+
+                &__remove {
+                    color: $lightColor;
+                    margin: 0 3px 0 0;
+
+                    &:hover {
+                        color: $lightColor;
+                    }
+                }
+            }
+
+        }
+    }
+
+
+    .select2-search {
+        .select2-search--inline {
+            display: block;
+            margin-top: 0;
+        }
+
+        &__field {
+            display: block;
+            margin-top: 0;
+
+
+            &:focus,
+            &:focus-visible,
+            &:focus-within {
+                outline: 0;
+                box-shadow: none;
+            }
+        }
+    }
+
+    .select2-results {
+
+        &__option {
+            @include regularText;
+            font-size: 12px;
+            color: $darkText;
+            position: relative;
+            padding-left: 26px;
+            margin: 0;
+
+            &:before {
+                content: "";
+                padding: 0;
+                height: 14px;
+                width: 14px;
+                background-size: 18px;
+                position: absolute;
+                left: 6px;
+                top: 7px;
+                border: 1px solid #666;
+                border-radius: 4px;
+                background-color: #fff;
+            }
+
+            &--highlighted,
+            &[aria-selected=true],
+            &--highlighted[aria-selected=true] {
+                color: $darkText;
+                background-color: rgb(238, 249, 239);
+            }
+
+            &[aria-selected=true]:before {
+                background-image: url('../Img/Icons/bx-check-white.svg');
+                background-color: $accentBackground;
+                background-position: center;
+                border: 0;
+                display: inline-block;
+                padding-left: 3px;
+                padding: 0;
+                height: 14px;
+                width: 14px;
+                background-size: 18px;
+            }
+        }
+    }
+
+    &.select2-container--below {
+        border-radius: 4px;
+    }
+
+    .select2-dropdown--below {
+
+        border-radius: 4px;
+        box-shadow: none;
+        border: 1px solid $textColor;
+        border-top: $textColor;
+    }
+}
+
+.select2-container--filter.select2-container {
+    &--open {
+        .select2-selection {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+
+            &--single,
+            &--multiple {
+                border-bottom: none !important;
+            }
+        }
+
+        .select2-dropdown--below {
+
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
+    }
+}
